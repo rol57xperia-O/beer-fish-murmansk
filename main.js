@@ -22,24 +22,67 @@ all('[data-k]',r).forEach(b=>b.onclick=()=>show(seq.indexOf(+b.dataset.k)))
 if(q('.zoom',r))q('.zoom',r).onclick=()=>{q('img',dlg).src=im.src;q('img',dlg).alt=im.alt;q('p',dlg).textContent=im.alt;dlg.showModal()}
 show(0)})
 all('[data-group]').forEach(b=>b.onclick=()=>{all('[data-group]').forEach(k=>k.setAttribute('aria-pressed',k===b));all('[data-cat]').forEach(row=>row.hidden=b.dataset.group!=='5'&&row.dataset.cat!==b.dataset.group)})
-const form=q('form')
-if(form){
-const f=form.elements,statusText=q('[role=status]',form),tip=statusText.textContent
-let today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Moscow'}).format(new Date())
-f.day.min=today;f.day.value=today
-const now=()=>Date.now()
-if(Date.parse(today+'T19:00:00+03:00')<=now())f.day.stepUp()
-function change(){
-let {day,hour,people,sport,lengthH,msg}=f
-const date=day.value.split('-').reverse().join('.')
-const past=Date.parse(day.value+'T'+hour.value+':00+03:00')<=now()
-hour.setCustomValidity(past?'Выберите будущее время по Мурманску.':sport&&hour.value>='02:00'&&hour.value<'08:00'?'Бар открыт с 08:00 до 02:00.':'')
-const start='Здравствуйте! '+date+' в '+hour.value
-msg.value=sport?start+' планируем прийти к вам. Покажете '+(sport.value.trim()||'матч')+'? Будет ли столик на '+people.value+' чел.?':start+' хотим забронировать VIP-комнату на '+lengthH.value+' ч. Нас '+people.value+' чел. Свободно ли это время? Сколько будет стоить аренда и входит ли PS5?'
-statusText.textContent=tip
+const game = document.querySelector('#game-form')
+const {teams, date, time, guests} = game.elements
+const draft = q('#draft'), feedback = q('#response'), error = q('.error', game)
+const tip = feedback.textContent
+const clock = new Intl.DateTimeFormat('sv-SE', {timeZone:'Europe/Moscow', year:'numeric', month:'2-digit', day:'2-digit'})
+const today = () => clock.format(new Date())
+const kickoff = () => Date.parse(date.value+'T'+time.value+':00+03:00')
+date.min = date.value = today()
+if(kickoff() <= Date.now()) date.stepUp()
+function fitDraft(){
+  draft.style.height='auto'
+  draft.style.height=(draft.scrollHeight+3)+'px'
 }
-form.oninput=change;change()
-form.onsubmit=async e=>{e.preventDefault();change();if(!form.reportValidity())return
-try{await navigator.clipboard.writeText(f.msg.value);statusText.textContent='Скопировано. Вставьте текст в чат с баром и отправьте.'}
-catch{f.msg.focus();f.msg.select();statusText.textContent='Текст выделен. Скопируйте его и вставьте в чат с баром.'}}
+function compose(){
+  date.min=today()
+  error.hidden=true
+  feedback.textContent=tip
+  q('#copy span').textContent='Скопировать текст'
+  q('#less').disabled=guests.valueAsNumber<=1
+  const match=teams.value.trim().replace(/\s+/g,' ')
+  const count=guests.valueAsNumber
+  teams.setCustomValidity(!match?'Напишите, какой матч или вид спорта вас интересует.':'')
+  date.setCustomValidity(!date.value || date.value<date.min?'Укажите сегодняшнюю или будущую дату.':'')
+  time.setCustomValidity(!time.value?'Укажите время визита.':kickoff()<=Date.now()?'Выберите будущее время по Мурманску.':'')
+  guests.setCustomValidity(!Number.isSafeInteger(count)||count<1?'Укажите целое число гостей от 1.':'')
+  const day=date.value?date.value.split('-').reverse().join('.'):'[дата]'
+  const who=count===1?'Планирую прийти':'Планируем прийти'
+  const seats=count===1?'Будет ли место у экрана?':'Найдётся ли столик на '+(guests.validity.valid?count:'[число гостей]')+' человек с видом на экран?'
+  draft.value='Здравствуйте! '+who+' в «Бир Фиш» '+day+' в '+(time.value||'[время]')+'. Покажете «'+(match||'[матч или вид спорта]')+'»? '+seats
+  fitDraft()
 }
+for(const [id,delta] of [['#less',-1],['#more',1]]){
+  q(id).onclick=()=>{guests.value=Math.max(1,(Number.isSafeInteger(guests.valueAsNumber)?guests.valueAsNumber:0)+delta);compose()}
+}
+game.addEventListener('input',compose)
+game.addEventListener('change',compose)
+game.addEventListener('submit',async e=>{
+  e.preventDefault()
+  compose()
+  const bad=game.querySelector('input:invalid')
+  if(bad){
+    error.textContent=bad.validationMessage
+    error.hidden=false
+    bad.focus()
+    bad.scrollIntoView({block:'center',behavior:'instant'})
+    return
+  }
+  const text=draft.value
+  try{
+    await navigator.clipboard.writeText(text)
+    if(draft.value!==text)return
+    q('#copy span').textContent='Скопировано'
+    feedback.textContent='Вставьте текст в чат ВКонтакте и отправьте. Дождитесь ответа бара.'
+  }catch{
+    draft.focus()
+    draft.select()
+    draft.setSelectionRange(0,text.length)
+    feedback.textContent='Текст выделен. Скопируйте его вручную и отправьте в чат бара.'
+  }
+})
+compose()
+window.addEventListener('resize',fitDraft)
+document.fonts.ready.then(fitDraft)
+

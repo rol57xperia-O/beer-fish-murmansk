@@ -34,3 +34,88 @@ body{font-size:16px;--in:5.4vw}header{padding-block:16px;font-size:14px}.social,
 @media(max-width:900px){.l h1{font-size:14.15vw}.ticket h1{font-size:min(13.9vw,100px)}.port h1{font-size:min(17vw,124px)}.l .front .btn{font-size:14px}.l .cover:after{background:linear-gradient(0deg,#080711 5%,#080711ed 36%,#06061344 73%,#060613cc)}.l .index{bottom:92px}.request form textarea{min-height:180px}}
 @media(max-width:900px) and (max-height:680px){.l h1{font-size:min(14vw,76px)}.ticket h1{font-size:min(13.85vw,58px)}.port h1{font-size:min(16vw,63px)}.l .index{bottom:85px}}
 @media(max-width:350px){.l .front .actions{gap:12px}.l .front .btn{font-size:13px}.l .location{font-size:12px}.l .index .caption{font-size:12px}.p .ticket .micro{font-size:12px}}
+.f .front .actions{gap:clamp(16px,2vw,34px)}
+.f .front .btn{gap:.65em;padding-inline:1.28em}
+.f .front .under{gap:.4em;min-height:44px}
+.f .location a:hover{text-decoration:underline}
+.f .match{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6.5vw;background:var(--ink);color:var(--bg);padding:clamp(46px,6.6vw,120px) var(--in)}
+.match>*{min-width:0}
+.f .game h2{font-size:clamp(36px,4.55vw,88px);line-height:1.06;letter-spacing:-.043em}
+.game p{color:#d0e7e8;margin:.75em 0 1.5em;max-width:40ch}
+#game-form{display:grid;grid-template-columns:1.16fr 1fr;gap:18px}
+#game-form label,.party{font-size:max(.9em,14px);font-weight:700;min-width:0}
+#game-form input{border-radius:8px;color:#fff8e9;min-height:48px;color-scheme:dark;font-size:max(1em,16px);font-weight:500;line-height:1.35;background:#ffffff0b}
+#game-form input::placeholder{color:#bbced4}
+#game-form input:focus-visible,.match :focus-visible{outline:3px solid #e99974;outline-offset:3px}
+#game-form input::-webkit-date-and-time-value{text-align:left}
+.party{display:flex;align-items:center;justify-content:space-between}
+.party label{font-size:inherit!important}
+.stepper{display:flex;align-items:center;gap:6px}
+.stepper button{width:44px;height:44px;border-radius:50%;border:1px solid #ffffff60;font-size:23px;line-height:1}
+.stepper button:disabled{opacity:.42;cursor:default}
+.stepper button:hover:enabled{color:var(--ink);background:var(--sec);opacity:1}
+#game-form input[type=number]{background:transparent;text-align:center;border:0;margin:0;padding:4px;width:3.3em;font-size:18px;appearance:textfield}
+#game-form input::-webkit-inner-spin-button{appearance:none}
+.error{color:#ffd3b9;font-size:15px}
+.stub{background:var(--bg);color:var(--ink);border-radius:14px;--pad:clamp(22px,2.75vw,60px);padding:var(--pad);position:relative}
+.stubhead,.send{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.stubhead h3{font-size:clamp(27px,2.5vw,55px)}
+.stubhead .fish{color:var(--accent);width:3.6em;height:1.8em}
+#draft{display:block;color-scheme:light;line-height:1.6;border:0;resize:none;padding:0;min-height:0;overflow:hidden;font-size:max(16px,1.04em);border-radius:0;margin:1.05em 0 0;background:none;color:var(--ink);overflow-wrap:anywhere}
+.tear{border-top:2px dashed #092f4340;position:relative;margin:1.35em calc(-1 * var(--pad)) 1.5em}
+.tear:before,.tear:after{content:"";position:absolute;background:var(--ink);border-radius:50%;width:26px;height:26px;top:-14px;left:-13px}
+.tear:after{left:auto;right:-13px}
+.send{flex-wrap:wrap;font-size:max(14px,.9em)}
+.send .btn{gap:.5em;padding:.95em 1.15em;min-height:46px}
+.send .chat{gap:.28em;color:var(--ink);font-weight:800;min-height:44px}
+#response{font-size:max(14px,.86em);color:var(--sub);margin:.95em 0 .45em}
+.community{font-size:max(13px,.8em);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.f .game-link{text-decoration:underline;text-underline-offset:.2em;display:inline}
+@media(min-width:901px) and (max-height:660px){.f .match{padding-block:32px}.game p{margin:.5em 0 1em}.stub{--pad:26px}.f .game h2{font-size:4.2vw}}
+@media(max-width:900px){
+.f .match{grid-template-columns:minmax(0,1fr);gap:24px;padding:38px max(var(--in),calc(50vw - 280px))}
+.f .game h2{font-size:clamp(30px,9vw,54px)}
+.game p{margin:.55em 0 1.05em;font-size:15px}
+#game-form{gap:12px 10px;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+#game-form input{padding:10px 8px;min-height:44px}
+#game-form label{font-size:14px}
+.stub{--pad:21px}
+.stubhead .fish{width:44px}
+.stubhead h3{font-size:25px}
+.tear{margin-block:17px}
+#draft{margin-top:11px;line-height:1.45}
+.send{justify-content:center;gap:6px 16px}
+.send .btn{width:100%;font-size:15px}
+#response{margin-top:4px}
+.f .front .btn{font-size:15px;padding-inline:1.1em}
+.f .front .under{font-size:15px}
+.f .front .actions{gap:16px}
+}
+@media(max-width:460px){
+.f .location{flex-direction:row;align-items:center;flex-wrap:nowrap;font-size:clamp(11px,3.35vw,14px);padding-block:17px}
+.f .front .actions{justify-content:space-between;gap:8px}
+.f .front .btn,.f .front .under{font-size:clamp(13px,3.95vw,16px)}
+.f .front .btn{padding-inline:1em}
+}
+@media(max-width:364px){
+#game-form label{font-size:13px}
+#game-form input[type=date]{padding-inline:4px}
+.stub{--pad:17px}
+.stubhead .fish{width:36px}
+.stubhead h3{font-size:22px}
+.f .front .actions{gap:6px}
+.f .front .btn{padding-inline:.88em}
+.f .front .under svg{display:none}
+}
+@media(max-width:900px) and (max-height:680px){
+.f .port{padding-block:17px;gap:18px}
+.f .port figure{height:clamp(110px,25svh,168px)}
+.f .port h1{font-size:min(15vw,61px)}
+.f .port p{font-size:15px}
+.f .location{padding-block:12px}
+}
+
+.f .btn:hover{transform:none}
+#draft{height:auto}
+@media(max-width:415px){#game-form label{font-size:clamp(12px,3.55vw,14px)}#game-form input[type=date],#game-form input[type=time]{padding-inline:5px}}
+
